@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToysRUs: Revisiting Monocular In-Hand Object Scanning</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --section-alt: #f8f9fa;
+      --text-main: #22252a;
+      --text-muted: #5a626e;
+      --accent: #365f91;
+      --btn-bg: #2b2f36;
+      --btn-hover: #444b56;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      padding: 56px 0 36px;
+    }
+
+    .paper-title {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 auto 20px;
+      max-width: 880px;
+      color: #111827;
+    }
+
+    .authors {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .authors span {
+      margin: 0 10px;
+      display: inline-block;
+    }
+
+    .affiliations {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .venue-badge {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* Pill Buttons */
+    .link-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--btn-bg);
+      color: #ffffff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--btn-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Sections */
+    .section {
+      padding: 42px 0;
+    }
+
+    .section-alt {
+      background-color: var(--section-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 22px;
+      color: #111827;
+    }
+
+    /* Figures & Captions */
+    .figure-box {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .figure-box img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      text-align: justify;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* Abstract */
+    .abstract-text {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: justify;
+      font-size: 16.5px;
+      color: #2c313a;
+    }
+
+    /* Comparison Description List */
+    .comparison-intro {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #2c313a;
+      text-align: justify;
+    }
+
+    .comparison-intro p {
+      margin: 0 0 10px;
+    }
+
+    .comparison-intro ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    .comparison-intro li {
+      margin-bottom: 8px;
+    }
+
+    .interaction-hint {
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    /* Interactive Side-by-Side 3D Mesh Viewer */
+    .viewer-toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+
+    .interaction-hint {
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .reset-btn {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mesh-grid-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    #shared-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mesh-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .mesh-card {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mesh-card.ours {
+      border: 2px solid var(--accent);
+    }
+
+    .mesh-card.gt {
+      border: 1.5px solid #9ca3af;
+    }
+
+    .mesh-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      background: transparent;
+      cursor: grab;
+    }
+
+    .mesh-canvas-box:active {
+      cursor: grabbing;
+    }
+
+    .mesh-status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #f4f5f7;
+      pointer-events: none;
+    }
+
+    .mesh-label {
+      text-align: center;
+      padding: 8px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      color: #1f2937;
+    }
+
+    .mesh-card.ours .mesh-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .mesh-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .mesh-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mesh-canvas-box {
+        height: 185px;
+      }
+    }
+
+    /* BibTeX */
+    .bibtex-container {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    pre.bibtex {
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+      color: #1f2937;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .copy-btn:hover {
+      background: #f9fafb;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px 48px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .mesh-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .paper-title {
+        font-size: 25px;
+      }
+      .authors {
+        font-size: 16px;
+      }
+      .mesh-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- Three.js Import Map for PLY Mesh Rendering -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Header & Links -->
+  <header class="hero">
+    <div class="container">
+      <h1 class="paper-title">
+        Revisiting Monocular In-Hand Object Scanning: Dataset, Pose Estimation, and Surface Reconstruction
+      </h1>
+
+      <div class="authors">
+        <span><a href="https://diwu96063.github.io/">Di Wu</a><sup>1</sup></span>
+        <span>Jeeeun Kim<sup>2</sup></span>
+        <span><a href="https://aimerykong.github.io/index.html">Shu Kong</a><sup>1</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>University of Macau</span> &nbsp;&nbsp;
+        <span><sup>2</sup>Texas A&amp;M University</span>
+      </div>
+
+      <div class="venue-badge">arXiv:2611.33824 (2026)</div>
+
+      <div class="link-buttons">
+        <a class="btn" href="https://arxiv.org/pdf/2611.33824.pdf" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15z"/></svg>
+          Paper
+        </a>
+        <a class="btn" href="https://arxiv.org/abs/2611.33824" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>
+          arXiv
+        </a>
+        <a class="btn" href="https://github.com/diwu96063" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code
+        </a>
+        <a class="btn" href="#dataset">
+          <svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm0 14c-3.87 0-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17c0 .5-2.13 2-6 2zm0-5c-3.87 0-6-1.5-6-2V9.77C7.61 10.55 9.72 11 12 11s4.39-.45 6-1.23V12c0 .5-2.13 2-6 2z"/></svg>
+          ToysRUs Dataset
+        </a>
+        <a class="btn" href="https://personalized-visual-intelligence.github.io/" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+          PVI Challenge
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teaser -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="container">
+      <div class="figure-box">
+        <img src="images/teaser.gif" alt="ToysRUs Teaser">
+        <p class="caption">
+          <strong>In-Hand Object Scanning (IHOS)</strong> aims to reconstruct the complete, colored 3D surface of an object toyed with by hand. Despite severe hand occlusions, continuous interaction exposes all surface regions to the camera.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Abstract</h2>
+      <p class="abstract-text">
+        In-Hand Object Scanning (IHOS) from monocular video captured by a commodity smartphone holds immense potential to democratize 3D digitization for non-expert users, 
+        facilitating applications in digital archiving, augmented reality, and custom fabrication. 
+        Yet, IHOS remains largely understudied due to a lack of realistic datasets and systematic benchmarks. 
+        To bridge this gap, we introduce ToysRUs, a high-quality dataset featuring diverse figurines captured by 4K Ultra High-Definition (UHD) monocular videos. 
+        Studying IHOS from first principles, we examine structure-from-motion (SfM) for camera pose estimation, which is key to IHOS. 
+        We identify two key challenges: small baselines between consecutive frames, and sparse feature matches across large-view, long-range frames, further exacerbated by dynamic hand occlusions. 
+        Guided by these insights, we propose performing SfM on video sub-sequences sampled at sufficient angular intervals, and iteratively stitches the corresponding sub-trajectories into a unified global trajectory. 
+        Furthermore, for high-fidelity surface reconstruction, we introduce occlusion-aware 2D Gaussian Splatting, which incorporates opacity rendering and omits the opacity loss on hand regions. 
+        Quantitative and qualitative evaluations demonstrate that our framework significantly outperforms existing approaches, including neural implicit representations and 3D foundation models, in both geometric accuracy and photometric fidelity.
+      </p>
+    </div>
+  </section>
+
+  <!-- ToysRUs Dataset -->
+  <section class="section" id="dataset">
+    <div class="container">
+      <h2 class="section-title">ToysRUs Dataset</h2>
+      <div class="figure-box">
+        <img src="images/dataset.jpg" alt="ToysRUs Dataset Gallery">
+        <p class="caption">
+          <strong>The left panel</strong> displays all the 40 figurines in ToysRUs.
+          <strong>The right panel</strong> illustrates the acquisition of ground-truth colored surface by using professional scanning software, 
+          and a video of toying a figurine captured by a commodity cellphone camera.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Baseline Issue -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Baseline Issue</h2>
+      <div class="figure-box">
+        <img src="images/baseline_issue.jpg" alt="Baseline Issue">
+        <p class="caption">
+          <strong>A dilemma in pose estimation on an IHOS video</strong>.
+          (A): Leveraging dense frames suffers from the notorious small baseline issue, yielding erroneous depth estimates and camera trajectory drift.
+          (B): Sampling sparse frames ensures wide baseline but produces insufficient feature matches, causing unreliable pose estimation, early termination, and incomplete reconstruction.  
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Pipeline -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Methodology</h2>
+      <div class="figure-box">
+        <img src="images/pipeline.jpg" alt="Method Pipeline">
+        <p class="caption">
+          <strong>Flowchart of the proposed method</strong>. Given an RGB video, it segments and tracks the foreground object and hand.
+          Then, it performs SfM over subsequences of frames on the foreground object, resulting in multiple sub-trajectories of camera poses and point clouds.
+          Next, it stitches them into a global camera trajectory and a dense point cloud.
+          Lastly, it applies occlusion-aware 2DGS to reconstruct a colored surface.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Side-by-Side 3D Mesh Comparison -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Interactive 3D Mesh Comparison (Loopy)</h2>
+
+      <div class="comparison-intro">
+        <p>We compare three categories of methods:</p>
+        <ul>
+          <li>
+            <em>SfM via COLMAP + methods for surface construction.</em>
+            Delaunay and Poisson reconstruct surfaces from point clouds produced by SfM with COLMAP under default settings.
+            Color-NeuS also relies on COLMAP for camera pose estimation and trains an implicit SDF to reconstruct the surface for each object.
+          </li>
+          <li>
+            <em>SfM via foundational models + our OA-2DGS for surface reconstruction.</em>
+            MASt3R-SfM outputs 3D points and uses them to estimate camera poses; VGGT and MapAnything generate 3D points and estimate camera poses.
+            As they do not reconstruct surfaces, we run our OA-2DGS over their output point clouds and camera pose estimates to reconstruct surfaces.
+          </li>
+          <li>
+            <em>Direct surface reconstruction via modern 3D foundation models.</em>
+            MAtCha directly outputs a mesh by taking frames as input.
+            Dynhor uses AI agents to produce text descriptions for a target object and exploits a text-to-3D model to produce a 3D proxy, using this proxy to initialize camera poses for joint optimization and SDF learning.
+            As Dynhor does not release code and its adopted models were deprecated, we re-implement it using GPT-6 and the recent text-to-3D model TRELLIS.
+            ForeHOI directly trains a feed-forward model to reconstruct surfaces from input frames.
+            We also prompt GPT-6 Astra to reconstruct the figurine objects directly from video frames.
+          </li>
+        </ul>
+      </div>
+
+      
+
+      <div class="mesh-grid-wrapper" id="mesh-grid-wrapper">
+        <canvas id="shared-3d-canvas"></canvas>
+        <div class="mesh-grid" id="mesh-grid"></div>
+      </div>
+
+      <div class="viewer-toolbar">
+        <p class="interaction-hint">
+          Meshes gently rotate automatically. Click and drag any mesh to inspect and zoom independently.
+        </p>
+        <button class="reset-btn" id="reset-camera-btn">Reset View</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Qualitative Results -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Qualitative Comparisons</h2>
+      <div class="figure-box">
+        <img src="images/qualitative_result.jpg" alt="Qualitative Comparisons">
+        <p class="caption">
+          <strong>Extensive visualizations on the ToysRUs dataset</strong>.
+          Among all the compared methods, our method <strong>Castoags</strong> produces the most visually high-fidelity surface reconstructions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex-container">
+        <button class="copy-btn" onclick="copyBibtex()">Copy</button>
+        <pre class="bibtex" id="bibtex-code">@article{wu2026revisiting,
+  title={Revisiting Monocular In-Hand Object Scanning: Dataset, Pose Estimation, and Surface Reconstruction},
+  author={Wu, Di and Kim, Jeeeun and Kong, Shu},
+  journal={arXiv preprint arXiv:2611.33824},
+  year={2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="https://diwu96063.github.io/">Di Wu</a> &middot; Visual Intelligence Lab, University of Macau
+      </p>
+    </div>
+  </footer>
+
+  <!-- Copy BibTeX Script -->
+  <script>
+    function copyBibtex() {
+      const code = document.getElementById('bibtex-code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+
+<!-- Independent PLY Viewer with Auto-Rotation (Single Shared WebGL Context) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+
+    const LOOPY_MODELS = [
+      { name: "Delaunay",        file: "meshes/Delaunay.ply" },
+      { name: "Poisson",         file: "meshes/Poisson.ply" },
+      { name: "Color-NeuS",      file: "meshes/Color-Neus.ply" },
+      { name: "VGGT",            file: "meshes/VGGT.ply" },
+      { name: "MASt3R-SfM",      file: "meshes/MASt3R-SfM.ply" },
+      { name: "MapAnything",     file: "meshes/MapAnything.ply" },
+      { name: "MAtCha",          file: "meshes/MAtCha.ply" },
+      { name: "Dynhor",          file: "meshes/Dynhor.ply" },
+      { name: "ForeHOI",         file: "meshes/ForeHOI.ply" },
+      { name: "GPT-6 Astra",     file: "meshes/GPT6.ply" },
+      { name: "Ours (Castoags)", file: "meshes/Castoags.ply",     isOurs: true },
+      { name: "Ground Truth",    file: "meshes/ground_truth.ply", isGT: true }
+    ];
+
+    const wrapper = document.getElementById('mesh-grid-wrapper');
+    const sharedCanvas = document.getElementById('shared-3d-canvas');
+    const gridContainer = document.getElementById('mesh-grid');
+    const loader = new PLYLoader();
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: sharedCanvas,
+      antialias: true,
+      alpha: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setScissorTest(true);
+
+    const viewers = [];
+
+    LOOPY_MODELS.forEach((model) => {
+      const card = document.createElement('div');
+      card.className = 'mesh-card' + (model.isOurs ? ' ours' : '') + (model.isGT ? ' gt' : '');
+
+      const canvasBox = document.createElement('div');
+      canvasBox.className = 'mesh-canvas-box';
+
+      const status = document.createElement('div');
+      status.className = 'mesh-status';
+      status.innerText = 'Loading...';
+      canvasBox.appendChild(status);
+
+      const label = document.createElement('div');
+      label.className = 'mesh-label';
+      label.innerText = model.name;
+
+      card.appendChild(canvasBox);
+      card.appendChild(label);
+      gridContainer.appendChild(card);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf4f5f7);
+
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+      camera.position.set(0, 0.1, 2.2);
+
+      // 棚拍柔和光照
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd1d5db, 1.35));
+      const dir1 = new THREE.DirectionalLight(0xffffff, 0.75);
+      dir1.position.set(2, 3, 2);
+      scene.add(dir1);
+      const dir2 = new THREE.DirectionalLight(0xffffff, 0.45);
+      dir2.position.set(-2, -1, -2);
+      scene.add(dir2);
+
+      const controls = new OrbitControls(camera, canvasBox);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.6;
+
+      // 鼠标开始拖拽当前卡片时，停止该卡片的自转以便细致观察
+      controls.addEventListener('start', () => {
+        controls.autoRotate = false;
+      });
+
+      const viewer = { scene, camera, controls, canvasBox };
+      viewers.push(viewer);
+
+      // 加载 .ply 网格
+      loader.load(
+        model.file,
+        (geometry) => {
+          status.style.display = 'none';
+          if (!geometry.attributes.normal) {
+            geometry.computeVertexNormals();
+          }
+          const hasColor = Boolean(geometry.attributes.color);
+          const material = new THREE.MeshStandardMaterial({
+            vertexColors: hasColor,
+            color: hasColor ? 0xffffff : 0x9ca3af,
+            roughness: 0.65,
+            metalness: 0.05,
+            side: THREE.DoubleSide
+          });
+          const mesh = new THREE.Mesh(geometry, material);
+
+          // 每个模型独立居中并统一缩放到合适视野
+          geometry.computeBoundingBox();
+          const box = geometry.boundingBox;
+          const center = new THREE.Vector3();
+          const size = new THREE.Vector3();
+          box.getCenter(center);
+          box.getSize(size);
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 1.35 / maxDim;
+
+          mesh.scale.setScalar(scale);
+          mesh.position.copy(center).multiplyScalar(-scale);
+          scene.add(mesh);
+        },
+        undefined,
+        () => {
+          status.innerText = 'Mesh not found';
+        }
+      );
+    });
+
+    // 重置所有视角并恢复自动旋转
+    document.getElementById('reset-camera-btn').addEventListener('click', () => {
+      viewers.forEach(v => {
+        v.camera.position.set(0, 0.1, 2.2);
+        v.camera.zoom = 1;
+        v.camera.updateProjectionMatrix();
+        v.controls.target.set(0, 0, 0);
+        v.controls.autoRotate = true;
+        v.controls.update();
+      });
+    });
+
+    function renderLoop() {
+      requestAnimationFrame(renderLoop);
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+      if (wrapperRect.width === 0 || wrapperRect.height === 0) return;
+
+      renderer.setSize(wrapperRect.width, wrapperRect.height, false);
+      renderer.setScissorTest(false);
+      renderer.clear();
+      renderer.setScissorTest(true);
+
+      viewers.forEach(v => {
+        const rect = v.canvasBox.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+        const left = rect.left - wrapperRect.left;
+        const top = rect.top - wrapperRect.top;
+        const width = rect.width;
+        const height = rect.height;
+        const bottom = wrapperRect.height - (top + height);
+
+        if (width <= 0 || height <= 0) return;
+
+        v.camera.aspect = width / height;
+        v.camera.updateProjectionMatrix();
+        v.controls.update();
+
+        renderer.setViewport(left, bottom, width, height);
+        renderer.setScissor(left, bottom, width, height);
+        renderer.render(v.scene, v.camera);
+      });
+    }
+
+    renderLoop();
+  </script>
+
+</body>
+</html>

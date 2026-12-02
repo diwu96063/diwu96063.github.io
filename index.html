@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Di Wu | 吴 迪</title>
+  <style>
+    :root {
+      --text-color: #1f2328;
+      --muted-color: #57606a;
+      --accent-blue: #4A6FA5;
+      --accent-pink: #e6648b;
+      --link-color: #0969da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-color);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      background-color: #ffffff;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Bio */
+    .page-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 0 26px;
+      letter-spacing: 0.3px;
+    }
+
+    .bio-section {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .bio-text {
+      flex: 1;
+    }
+
+    .bio-text p {
+      margin: 0 0 12px;
+    }
+
+    .bio-links {
+      margin-top: 14px;
+      color: var(--muted-color);
+    }
+
+    .profile-photo {
+      width: 175px;
+      flex-shrink: 0;
+      border: none;
+    }
+
+    /* Section Headings */
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 30px 0 10px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* Publications */
+    .pub-note {
+      font-size: 15px;
+      color: var(--muted-color);
+      margin: -2px 0 10px;
+    }
+
+    .pub-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .pub-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .pub-thumb {
+      width: 205px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .pub-thumb img {
+      width: 100%;
+      height: auto;
+      border: none;
+      display: block;
+    }
+
+    .pub-info {
+      flex: 1;
+      line-height: 1.35;
+    }
+
+    .pub-title {
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .pub-authors {
+      color: #24292f;
+      margin-bottom: 2px;
+    }
+
+    .me {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .pub-venue {
+      color: var(--muted-color);
+      margin-bottom: 3px;
+    }
+
+    .venue-tag {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .oral-tag {
+      color: var(--accent-pink);
+      font-weight: 700;
+    }
+
+    .pub-links a {
+      margin-left: 2px;
+      margin-right: 2px;
+      font-size: 15px;
+    }
+
+    /* Responsive layout for mobile devices */
+    @media (max-width: 680px) {
+      body {
+        padding: 24px 16px 48px;
+      }
+
+      .bio-section {
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+
+      .profile-photo {
+        width: 145px;
+      }
+
+      .pub-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .pub-thumb {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">Di Wu | 吴 迪</h1>
+
+  <div class="bio-section">
+    <div class="bio-text">
+      <p>
+        I am a second-year Ph.D. student in the
+        <a href="https://aimerykong.github.io/group.html">Visual Intelligence Lab</a>,
+        <a href="https://fic.um.edu.mo/">FIC</a>,
+        <a href="https://www.um.edu.mo/">University of Macau</a>,
+        supervised by <a href="https://aimerykong.github.io/index.html">Prof. Shu Kong</a>.
+        Prior to this, I received my bachelor's degree from
+        <a href="https://www.bnu.edu.cn/">Beijing Normal University</a> and my master's degree from the
+        <a href="https://www.ucas.ac.cn/">University of Chinese Academy of Sciences</a>.
+      </p>
+      <p>
+        My research interests lie in computer graphics, virtual reality, and human-computer interaction.
+      </p>
+      <div class="bio-links">
+        [<a href="https://scholar.google.com/citations?user=su0KD5MAAAAJ&hl=zh-CN">Google Scholar</a>] &nbsp;|&nbsp;
+        [<a href="https://github.com/diwu96063">GitHub</a>] &nbsp;|&nbsp;
+        Email: diwu96063 [at] gmail [dot] com
+      </div>
+    </div>
+    <img class="profile-photo" src="images/profile.jpg" alt="Di Wu">
+  </div>
+
+  <h3>&#x1F33B; [News]</h3>
+  <ul>
+    <li>2026/07/27, Our workshop <a href="https://personalized-visual-intelligence.github.io/">PVI</a> was accepted to be held at ACCV 2026 on December 15.</li>
+    <li>2025/09/23, One paper I mentored was accepted by ICVRV 2025.</li>
+    <li>2025/08/23, One paper was accepted by PRCV 2025.</li>
+    <li>2025/06/14, Launched my personal website!</li>
+  </ul>
+
+  <h3>&#x1F344; [Publications]</h3>
+  <div class="pub-note"><strong><sup>†</sup></strong> indicates co-first authorship</div>
+
+  <!-- ToysRUs -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/toysrus.gif" alt="ToysRUs">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">Revisiting Monocular In-Hand Object Scanning: Dataset, Pose Estimation, and Surface Reconstruction</div>
+      <div class="pub-authors"><span class="me">Di Wu</span>, Jeeeun Kim, Shu Kong</div>
+      <div class="pub-venue">arXiv:2611.33824, 2026</div>
+      <div class="pub-links">
+        [<a href="https://arxiv.org/abs/2611.33824">preprint</a>]
+        [<a href="ToysRus/">project page</a>]
+        [<a href="https://personalized-visual-intelligence.github.io/">challenge</a>]
+      </div>
+    </div>
+  </div>
+
+  <!-- EasyBuilding -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/easybuilding.jpg" alt="EasyBuilding">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">EasyBuilding: Creating Building Model Assets from Single Images using VFMs</div>
+      <div class="pub-authors">Zhuning Ouyang<sup>†</sup>, <span class="me">Di Wu</span><sup>†</sup>, Chong Liu, Zhanglin Cheng</div>
+      <div class="pub-venue">International Conference on Virtual Reality and Visualization (<span class="venue-tag">ICVRV</span>), 2025</div>
+      <div class="pub-links">
+        [<a href="https://icvrv2025.aconf.org/index.html">paper</a>]
+        [<a href="https://drive.google.com/file/d/1LLZ2-pPev2yozC95ieQFOO1Q_JE9tdPn/view?usp=sharing">video</a>]
+      </div>
+    </div>
+  </div>
+
+  <!-- PhoneSlam -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/phoneslam.png" alt="PhoneGuide-SLAM">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">PhoneGuide-SLAM: Low-Cost Smartphone Navigation for the Visually Impaired Using Visual Semantic SLAM</div>
+      <div class="pub-authors">Meiheng Wang<sup>†</sup>, <span class="me">Di Wu</span><sup>†</sup>, Chengqun Song, Jun Cheng</div>
+      <div class="pub-venue">Pattern Recognition and Computer Vision (<span class="venue-tag">PRCV</span>), 2025</div>
+      <div class="pub-links">
+        [<a href="https://www.prcv.cn/">paper</a>]
+        [<a href="https://drive.google.com/file/d/1GsIg9HW7omtjPnNAW2xvNj5IIH2TznVv/view?usp=sharing">video</a>]
+      </div>
+    </div>
+  </div>
+
+  <!-- VRTree -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/vrtree.png" alt="VRTree">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">VRTree: Example-Based 3D Interactive Tree Modeling in Virtual Reality</div>
+      <div class="pub-authors"><span class="me">Di Wu</span>, Mingxin Yang, Zhihao Liu, Fangyuan Tu, Zhanglin Cheng</div>
+      <div class="pub-venue">Computer Graphics Forum (<span class="venue-tag">CGF</span>, <span class="oral-tag">oral presentation</span> at Pacific Graphics), 2024</div>
+      <div class="pub-links">
+        [<a href="https://drive.google.com/file/d/1SjMw5DZRF_406ieaTQe94ztSy84mBJLu/view">paper</a>]
+        [<a href="https://drive.google.com/file/d/11ovpcQUA1W7oKvhRPET1MU8fQJNfXe_F/view?usp=sharing">video</a>]
+      </div>
+    </div>
+  </div>
+
+  <!-- ARrobot -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/arrobot.png" alt="Mobile AR Robot Control">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">Mobile AR-based Robot Motion Control from Sparse Finger Joints</div>
+      <div class="pub-authors"><span class="me">Di Wu</span>, Shengzhe Chen, Meiheng Wang, Zhanglin Cheng</div>
+      <div class="pub-venue">Computer Graphics International (<span class="venue-tag">CGI</span>), 2023</div>
+      <div class="pub-links">
+        [<a href="https://drive.google.com/file/d/1lPhEW30wSvWt8cEnNHfIKL0EcD8VvlE_/view">paper</a>]
+        [<a href="https://drive.google.com/file/d/1QhvrmNR2GJQbdio9SiJGfd53eQ5G_EOD/view?usp=sharing">video</a>]
+      </div>
+    </div>
+  </div>
+
+  <!-- Usability -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/usability.png" alt="Curved Keyboard Usability">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">Usability of Curved Keyboard Design on The Large Smartphone: An Empirical Study</div>
+      <div class="pub-authors">Yincheng Wang, Junyu Huo, <span class="me">Di Wu</span>, Tong Lin, Xinrui Li, Jibo He</div>
+      <div class="pub-venue">Applied Ergonomics, 2023</div>
+    </div>
+  </div>
+
+  <!-- Malicious -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/malicious.png" alt="Malicious Webpages Detection">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">An Integrated Chinese Malicious Webpages Detection Method Based on Pre-trained Language Models and Feature Fusion</div>
+      <div class="pub-authors">Yanting Jiang, <span class="me">Di Wu</span></div>
+      <div class="pub-venue">Web Information Systems and Application (<span class="venue-tag">WISA</span>), 2022</div>
+    </div>
+  </div>
+
+  <!-- Jove -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/jove.png" alt="Keyboard Design Evaluation">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">An Assessment Method and Toolkit to Evaluate Keyboard Design on Smartphones</div>
+      <div class="pub-authors">Yincheng Wang, Ke Wang, Yuqi Huang, <span class="me">Di Wu</span>, Jian Wu, Jibo He</div>
+      <div class="pub-venue">Journal of Visualized Experiments (<span class="venue-tag">JoVE</span>), 2020</div>
+    </div>
+  </div>
+
+  <!-- Evaluation -->
+  <div class="pub-item">
+    <div class="pub-thumb">
+      <img src="images/evaluation.png" alt="Structural Equation Model">
+    </div>
+    <div class="pub-info">
+      <div class="pub-title">Usability Evaluation of Smartphone Keyboard Design from An Approach of Structural Equation Model</div>
+      <div class="pub-authors">Yincheng Wang, Junyu Huo, Yuqi Huang, Ke Wang, <span class="me">Di Wu</span>, Jibo He</div>
+      <div class="pub-venue">International Conference on Human-Computer Interaction (<span class="venue-tag">HCII</span>), 2020</div>
+    </div>
+  </div>
+
+  <h3>&#127914; [Workshops]</h3>
+  <ul>
+    <li>The Personalized Visual Intelligence (<span class="venue-tag">PVI</span>) Workshop: <a href="https://personalized-visual-intelligence.github.io/">1st at ACCV'26</a></li>
+  </ul>
+
+  <h3>&#127912; [Services]</h3>
+  <ul>
+    <li>Conference Reviewer for ACM International Conference on Web Search and Data Mining (<span class="venue-tag">WSDM</span>) in 2027</li>
+    <li>Conference Reviewer for IEEE International Conference on Multimedia and Expo (<span class="venue-tag">ICME</span>) in 2025 &amp; 2026</li>
+    <li>Teaching Assistant for Digital Image Processing (CISC3011, Fall 2025, Fall 2026, UM)</li>
+    <li>Teaching Assistant for Advanced Machine Learning (CISC7401, Spring 2026, UM)</li>
+    <li>Teaching Assistant for Applied Natural Language Processing (CISC7021, Fall 2025, UM)</li>
+  </ul>
+
+  <h3>&#127795; [Experiences]</h3>
+  <ul>
+    <li>2025.08–present, pursuing a Ph.D. degree at the University of Macau.</li>
+    <li>2022.09–2025.07, received an M.S. degree from the University of Chinese Academy of Sciences.</li>
+    <li>2021.05–2022.07, worked as an engineer at <a href="http://www.cnic.cas.cn/">Computer Network Information Center, Chinese Academy of Sciences</a>.</li>
+    <li>2020.07–2021.05, worked as a research assistant (internship) at Tsinghua University.</li>
+    <li>2016.09–2020.06, received a B.S. degree from Beijing Normal University.</li>
+  </ul>
+
+</body>
+</html>
